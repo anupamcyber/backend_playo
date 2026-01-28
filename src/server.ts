@@ -5,6 +5,7 @@ import morgan from "morgan";
 import dotenv from "dotenv";
 import bookingRoutes from "./routes/booking.routes.js";
 import courtRoutes from "./routes/court.routes.js";
+import userRoutes from "./routes/user.routes.js";
 
 dotenv.config();
 
@@ -25,6 +26,7 @@ app.get("/health", (req: express.Request, res: express.Response) => {
 // Routes
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/courts", courtRoutes);
+app.use("/api/users", userRoutes);
 
 // Start server
 app.listen(PORT, () => {
