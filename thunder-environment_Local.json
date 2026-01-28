@@ -1,0 +1,28 @@
+{
+  "client": "Thunder Client",
+  "environmentName": "Local",
+  "dateExported": "2026-01-27T10:00:00.000Z",
+  "version": "1.0",
+  "variables": [
+    {
+      "name": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "name": "token",
+      "value": "YOUR_AUTH_TOKEN_HERE"
+    },
+    {
+      "name": "court_id",
+      "value": "YOUR_COURT_UUID_HERE"
+    },
+    {
+      "name": "slot_id",
+      "value": "YOUR_SLOT_UUID_HERE"
+    },
+    {
+      "name": "booking_id",
+      "value": "YOUR_BOOKING_UUID_HERE"
+    }
+  ]
+}

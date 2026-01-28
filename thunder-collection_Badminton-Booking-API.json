@@ -1,0 +1,145 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Badminton Booking API",
+  "dateExported": "2026-01-27T10:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "id": "public-endpoints",
+      "name": "Public Endpoints",
+      "containerId": "",
+      "created": "2026-01-27T10:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "id": "authenticated-endpoints",
+      "name": "Authenticated Endpoints",
+      "containerId": "",
+      "created": "2026-01-27T10:00:00.000Z",
+      "sortNum": 20000
+    }
+  ],
+  "requests": [
+    {
+      "id": "health-check",
+      "name": "1. Health Check",
+      "url": "{{base_url}}/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-01-27T10:00:00.000Z",
+      "modified": "2026-01-27T10:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "colId": "public-endpoints"
+    },
+    {
+      "id": "get-all-courts",
+      "name": "2. Get All Courts",
+      "url": "{{base_url}}/api/courts",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-01-27T10:00:00.000Z",
+      "modified": "2026-01-27T10:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "colId": "public-endpoints"
+    },
+    {
+      "id": "get-court-by-id",
+      "name": "3. Get Court by ID",
+      "url": "{{base_url}}/api/courts/{{court_id}}",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-01-27T10:00:00.000Z",
+      "modified": "2026-01-27T10:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "colId": "public-endpoints"
+    },
+    {
+      "id": "get-available-slots",
+      "name": "4. Get Available Slots",
+      "url": "{{base_url}}/api/courts/{{court_id}}/slots",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-01-27T10:00:00.000Z",
+      "modified": "2026-01-27T10:00:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "date",
+          "value": "2026-01-28",
+          "isPath": false
+        }
+      ],
+      "tests": [],
+      "colId": "public-endpoints"
+    },
+    {
+      "id": "create-booking",
+      "name": "5. Create Booking",
+      "url": "{{base_url}}/api/bookings",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-01-27T10:00:00.000Z",
+      "modified": "2026-01-27T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"courtId\": \"{{court_id}}\",\n  \"slotId\": \"{{slot_id}}\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "colId": "authenticated-endpoints"
+    },
+    {
+      "id": "get-my-bookings",
+      "name": "6. Get My Bookings",
+      "url": "{{base_url}}/api/bookings/my",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-01-27T10:00:00.000Z",
+      "modified": "2026-01-27T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "colId": "authenticated-endpoints"
+    },
+    {
+      "id": "cancel-booking",
+      "name": "7. Cancel Booking",
+      "url": "{{base_url}}/api/bookings/{{booking_id}}",
+      "method": "DELETE",
+      "sortNum": 70000,
+      "created": "2026-01-27T10:00:00.000Z",
+      "modified": "2026-01-27T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "colId": "authenticated-endpoints"
+    }
+  ]
+}
